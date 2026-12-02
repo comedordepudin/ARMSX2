@@ -67,7 +67,7 @@ val armsx2GitCommit: Provider<String> = providers.gradleProperty("armsx2.commit"
 ).map { raw -> raw.trim().takeIf { Regex("[0-9a-fA-F]{7,40}").matches(it) }?.lowercase() ?: "" }
 // Home-screen label. The nightly overrides this with @string/app_name_nightly so the two installs
 // are distinguishable; everything else keeps the localized default.
-val armsx2AppLabel = providers.gradleProperty("armsx2.appLabel").orElse("god of war II ")
+val armsx2AppLabel = providers.gradleProperty("armsx2.appLabel").orElse("Nyx Player ")
 val armsx2SigningPropertiesFile = rootProject.file("armsx2_keystore.properties")
 val armsx2SigningProperties = Properties().apply {
     if (armsx2SigningPropertiesFile.isFile) {
